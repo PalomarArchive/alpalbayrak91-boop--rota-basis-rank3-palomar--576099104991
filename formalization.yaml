@@ -1,0 +1,114 @@
+version: "v0.4"
+
+project:
+  name: "Rota's Basis Conjecture for Matroids of Rank at Most 3 (Chan 1995)"
+  description: >-
+    Lean 4 formalization of RotaBasisConjecture.rota_basis_conjecture.variants.rank_le_three
+    from google-deepmind/formal-conjectures: Wendy Chan (1995) proved that for every
+    matroid M of rank n <= 3 over an arbitrary ground type and every family of n
+    pairwise disjoint bases B_0, ..., B_{n-1} of M, there exists a family of n
+    pairwise disjoint transversal bases C_0, ..., C_{n-1} of M meeting each B_j in
+    exactly one element. The proof handles ranks 0, 1, 2 via basis exchange and rank 3
+    via a 3x3 Hall matching lemma together with matroid flat/closure line intersection
+    case analysis across all six permutations of Fin 3.
+  authors:
+    - "Alp Albayrak"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alp Albayrak"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B35"]
+
+sources:
+  - title: "An exchange property of matroid"
+    authors:
+      - "Wendy Chan"
+    id: "https://doi.org/10.1016/0012-365X(94)00071-3"
+    type: "paper"
+    location: "Discrete Mathematics 146 (1995), no. 1-3, 299-302"
+    relationship: "formalizes"
+    note: >-
+      Proves Rota's basis conjecture unconditionally for all matroids of rank at most 3
+      over arbitrary ground sets. Finite index distinctness checks on Fin 2, Fin 3, and
+      ENat cardinalities <= 3 use standard Lean kernel decide (zero native_decide).
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/Wikipedia/RotaBasisConjecture.lean"
+    relationship: "builds-on"
+    note: >-
+      Verbatim source (Apache-2.0) of the target theorem statement
+      RotaBasisConjecture.rota_basis_conjecture.variants.rank_le_three.
+
+status:
+  scope: >-
+    Proved unconditionally in full generality over any type alpha and any Matroid alpha:
+    RotaBasisConjecture.rota_basis_conjecture.variants.rank_le_three (for all n <= 3 with
+    M.eRank = n). Small constant inequalities on Fin 2, Fin 3, and ENat <= 3 use standard
+    kernel decide (zero native_decide). Outside scope: the open general conjecture
+    rota_basis_conjecture for n >= 4, rota_basis_conjecture.variants.vector_space, and the
+    solved higher-rank variants prime_sub_one and halfway.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)"]
+      framework: "AlpLab Cloud Agent Hub"
+      tool_setup: >-
+        AI coding agent formalized Wendy Chan's (1995) rank <= 3 matroid basis exchange
+        and closure line-matching proof in Lean 4 + Mathlib and verified Solution against
+        Challenge via lake comparator across Lean, NanoDa, and con-ron kernels on Lean
+        v4.37.0-rc1.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "one cloud virtual machine, used for compilation"
+      prompting_notes: >-
+        The human author directed the agent fleet to prove unproved statements in
+        google-deepmind/formal-conjectures without sorry or native_decide and package
+        verified proofs in the Palomar layout.
+  spend_usd: "not tracked"
+  notes: >-
+    Produced by an AI coding agent and mechanically checked by Lean, NanoDa, and con-ron
+    via lake comparator. The human author directed the work and is responsible for this
+    repository, without line-by-line human proof review.
+
+fidelity:
+  divergences: >-
+    None in the target statement: RotaBasisConjecture.rota_basis_conjecture.variants.rank_le_three
+    matches FormalConjectures/Wikipedia/RotaBasisConjecture.lean in
+    google-deepmind/formal-conjectures character-for-character, importing
+    Mathlib.Combinatorics.Matroid.Rank.ENat directly in Challenge.lean instead of
+    FormalConjecturesUtil.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Gemini (Google)"
+  notes: >-
+    Theorem statement in Challenge.lean was checked character-for-character against
+    google-deepmind/formal-conjectures, and Solution was checked against Challenge across
+    Lean's default kernel, NanoDa, and con-ron with lake comparator. No human line-by-line
+    proof review has been done.
+
+alignment:
+  namespace: "RotaBasisConjecture"
+  statements:
+    - source: "Wendy Chan (1995), Theorem; FormalConjectures/Wikipedia/RotaBasisConjecture.lean"
+      lean: "RotaBasisConjecture.rota_basis_conjecture.variants.rank_le_three"
+      module: "Solution"
+      status: "proved"
+      note: "Statement identical to the formal-conjectures declaration of the same name."
+
+acknowledgements: >-
+  Mathlib; Wendy Chan, Gian-Carlo Rota, and Rosa Huang;
+  google-deepmind/formal-conjectures.

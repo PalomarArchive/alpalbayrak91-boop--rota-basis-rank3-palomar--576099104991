@@ -1,0 +1,23 @@
+# Rota's Basis Conjecture for Rank <= 3 (Chan 1995, Lean 4 Formalization)
+
+> Machine-checked Lean 4 + Mathlib proof of `RotaBasisConjecture.rota_basis_conjecture.variants.rank_le_three` from `google-deepmind/formal-conjectures` (commit `8d74a57aadafa82413b97f04af34c2b363427eef`): every matroid of rank `n <= 3` over any ground type satisfies Rota's basis conjecture.
+
+## Scope and Honesty
+- Proved unconditionally (0 `sorry`, 0 `native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only): `RotaBasisConjecture.rota_basis_conjecture.variants.rank_le_three`.
+- Small constant index/cardinality checks on `Fin 2`, `Fin 3`, and `ENat <= 3` use Lean's standard kernel `decide`; all matroid and ground-set quantifiers are universal and symbolic.
+- Out of scope / NOT proved: `rota_basis_conjecture` for `n >= 4`, `vector_space`, `prime_sub_one`, and `halfway`.
+
+## Core Files
+- `Challenge.lean`: Verbatim target theorem statement from `FormalConjectures/Wikipedia/RotaBasisConjecture.lean`.
+- `RotaBasisRank3/Chan1995.lean`: Full unconditional Lean 4 + Mathlib proof.
+- `RotaBasisRank3.lean` & `Solution.lean`: Module system root entrypoints exporting `RotaBasisConjecture.rota_basis_conjecture.variants.rank_le_three`.
+- `comparator.json`: Palomar comparator specification (`challenge_module: Challenge`, `solution_module: Solution`, permitted axioms `propext`, `Quot.sound`, `Classical.choice`).
+- `formalization.yaml`: Palomar v0.4 metadata (`license: Apache-2.0`, `sorry_count: 0`).
+- `scripts/check-lean-sources.py` & `scripts/verify-comparator.sh`: Source hygiene and 3-kernel (`Lean default`, `nanoda`, `con-ron`) comparator verification scripts.
+
+## Primary References
+- Chan, W. (1995). An exchange property of matroid. Discrete Mathematics, 146(1-3), 299-302. https://doi.org/10.1016/0012-365X(94)00071-3
+- Google DeepMind Formal Conjectures: https://github.com/google-deepmind/formal-conjectures/blob/8d74a57aadafa82413b97f04af34c2b363427eef/FormalConjectures/Wikipedia/RotaBasisConjecture.lean
+
+## Author
+- Alp Albayrak (ORCID: https://orcid.org/0009-0008-9737-4477)
